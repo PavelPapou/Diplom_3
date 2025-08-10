@@ -14,6 +14,7 @@ class ProfilePage(BasePage):
     @allure.step("Кликнуть на кнопку История заказов")
     def click_order_history_tab(self):
         self.click_on_element(ProfilePageLocators.ORDER_HISTORY_TAB)
+        self.is_element_visible(ProfilePageLocators.HISTORY_ORDER)
 
     @allure.step("Проверить, что кнопка История заказов активна")
     def is_history_tab_active(self):

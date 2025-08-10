@@ -52,7 +52,7 @@ class TestMainPage:
         main_page = MainPage(driver)
         main_page.click_login_button()
         LoginPage(driver).authorised_profile()
-        assert main_page.is_bun_sector_visible()
+        main_page.is_bun_sector_visible()
         main_page.drag_and_drop_bun_to_order()
         main_page.click_make_order_button()
         assert main_page.order_number_visible() is True

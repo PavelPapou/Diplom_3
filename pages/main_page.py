@@ -69,3 +69,25 @@ class MainPage(BasePage):
             lambda d: d.find_element(*MainPageLocators.GENERATE_ORDER_NUMBER).text != "9999")
         self.click_on_element_js(MainPageLocators.CLOSE_ORDER_NUMBER_BUTTON)
 
+    @allure.step("Оформить заказ и получить номер заказа")
+    def make_order(self):
+        self.is_bun_sector_visible()
+        self.drag_and_drop_bun_to_order()
+        self.click_make_order_button()
+        self.get_order_number()
+        self.close_order_number()
+
+    @allure.step("Перетащить ингредиент в конструктор")
+    def drag_and_drop_ingr(self):
+        self.drag_and_drop(
+            MainPageLocators.INGR_R2D3_BUN,
+            MainPageLocators.ORDER_TARGET_TOP
+        )
+        self.wait_until_condition(
+            lambda d: self.get_ingr_counter() > 0
+        )
+
+    @allure.step("Получить счетчик ингредиентов")
+    def get_ingr_counter(self):
+        counter_text = self.get_text_from_element(MainPageLocators.INGR_COUNTER)
+        return int(counter_text) if counter_text else 0

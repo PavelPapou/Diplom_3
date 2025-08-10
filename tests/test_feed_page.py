@@ -1,7 +1,8 @@
 import allure
+from pages.login_page import LoginPage
 from pages.profile_page import ProfilePage
 from pages.feed_page import FeedPage
-from helpers import authorised_profile_make_order
+from pages.main_page import MainPage
 
 class TestFeedPage:
 
@@ -22,7 +23,8 @@ class TestFeedPage:
             order_feed_page.open_feed_page()
             initial_count = order_feed_page.get_total_orders_counter()
         with allure.step('Авторизируемся и создаем новый заказ'):
-            authorised_profile_make_order(driver)
+            LoginPage(driver).authorised_profile()
+            MainPage(driver).make_order()
         with allure.step('Проверяем увеличение счетчика'):
             order_feed_page.open_feed_page()
             order_feed_page.wait_until_counter_update(initial_count)
@@ -37,7 +39,8 @@ class TestFeedPage:
             order_feed_page.open_feed_page()
             initial_count = order_feed_page.get_today_completed_counter()
         with allure.step('Авторизируемся и создаем новый заказ'):
-            authorised_profile_make_order(driver)
+            LoginPage(driver).authorised_profile()
+            MainPage(driver).make_order()
         with allure.step('Проверяем увеличение счетчика'):
             order_feed_page.open_feed_page()
             order_feed_page.wait_until_counter_update(initial_count)
@@ -49,7 +52,8 @@ class TestFeedPage:
     def test_order_in_work(self, driver):
         order_feed_page = FeedPage(driver)
         with allure.step('Авторизируемся и создаем новый заказ'):
-            authorised_profile_make_order(driver)
+            LoginPage(driver).authorised_profile()
+            MainPage(driver).make_order()
         order_id = order_feed_page.id_order_details()
         order_feed_page.open_feed_page()
         assert order_feed_page.is_order_in_progress(order_id)
@@ -59,11 +63,13 @@ class TestFeedPage:
     def test_orders_from_history(self, driver):
         order_feed_page = FeedPage(driver)
         with allure.step('Авторизируемся и создаем новый заказ'):
-            authorised_profile_make_order(driver)
+            LoginPage(driver).authorised_profile()
+            MainPage(driver).make_order()
         order_id = order_feed_page.id_order_details()
         order_feed_page.open_feed_page()
         order_feed_page.is_order_in_progress(order_id)
         order_feed_page.open_profile_history_list()
         profile_page = ProfilePage(driver)
+        profile_page.click_order_history_tab()
         assert profile_page.is_order_in_history(order_id)
         

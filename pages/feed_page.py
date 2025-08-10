@@ -1,7 +1,6 @@
 import allure
 from pages.base_page import BasePage
 from locators.locators import FeedPageLocators
-from locators.locators import ProfilePageLocators
 from data import FEED_URL
 
 class FeedPage(BasePage):
@@ -51,11 +50,9 @@ class FeedPage(BasePage):
         )
         return self.is_element_visible(in_progress_locator)
     
-    @allure.step("Открыть страницы истории заказов профиля на кнопку Личный Кабинет")
+    @allure.step("нажать на кнопку Личный Кабинет в ленте заказов")
     def open_profile_history_list(self):
         self.click_on_element(FeedPageLocators.PERSONAL_ACCOUNT_BUTTON)
-        self.click_on_element(ProfilePageLocators.ORDER_HISTORY_TAB)
-        self.is_element_visible(ProfilePageLocators.HISTORY_ORDER)
     
     @allure.step("Ждём обновление счетчика")
     def wait_until_counter_update (self, initial_count):

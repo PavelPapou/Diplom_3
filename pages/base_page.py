@@ -3,11 +3,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import TimeoutException
-
-
 import allure
 
-from locators.locators import MainPageLocators
 
 
 class BasePage():
@@ -49,7 +46,7 @@ class BasePage():
     @allure.step("Получить текст из элемента")
     def get_text_from_element(self, locator):
         try:
-            element = WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator)        )
+            element = WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
             return element.text
         except Exception:
             return None
@@ -58,16 +55,6 @@ class BasePage():
     def set_text_in_element(self, locator, text):
         self.driver.find_element(*locator).clear()
         self.driver.find_element(*locator).send_keys(text)
-
-    @allure.step("Перетащить ингредиент в конструктор")
-    def drag_and_drop_ingr(self):
-        self.drag_and_drop(
-            MainPageLocators.INGR_R2D3_BUN,
-            MainPageLocators.ORDER_TARGET_TOP
-        )
-        self.wait_until_condition(
-            lambda d: self.get_ingr_counter() > 0
-        )
     
     @allure.step("Перетащить элемент на элемент")
     def drag_and_drop(self, source_locator, target_locator, timeout=5):
@@ -96,11 +83,6 @@ class BasePage():
     @allure.step("Ожидать выполнения условия")
     def wait_until_condition(self, condition, timeout=15):
         WebDriverWait(self.driver, timeout).until(condition)
-
-    @allure.step("Получить счетчик ингредиентов")
-    def get_ingr_counter(self):
-        counter_text = self.get_text_from_element(MainPageLocators.INGR_COUNTER)
-        return int(counter_text) if counter_text else 0
     
     @allure.step("Найти элемент с ожиданием его видимости")
     def find_element_with_wait(self, locator, timeout=10):
